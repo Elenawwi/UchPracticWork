@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Мои задачи — Менеджер задач{% endblock %}
+{% block content %}
+<h1>Мои задачи</h1>
+<p><a class="button" href="{% url 'tasks:create' %}">Создать задачу</a></p>
+<form class="filter" method="get" action="{% url 'tasks:list' %}">
+    <label for="status">Статус</label>
+    <select id="status" name="status">
+        <option value="">Все</option>
+        {% for value, label in status_choices %}
+            <option value="{{ value }}"{% if selected_status == value %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Показать</button>
+    <a href="{% url 'tasks:list' %}">Сбросить</a>
+</form>
+<p>Найдено: {{ page_obj.paginator.count }}</p>
+{% for task in tasks %}
+    <div class="task">
+        <h2><a href="{% url 'tasks:detail' task.pk %}">{{ task.title }}</a></h2>
+        <p>Статус: {{ task.get_status_display }}</p>
+        <p>Создана {{ task.created_at|date:'d.m.Y H:i' }}</p>
+        <a href="{% url 'tasks:detail' task.pk %}">Открыть</a>
+        <a href="{% url 'tasks:update' task.pk %}">Изменить</a>
+    </div>
+{% empty %}
+    {% if selected_status %}
+        <p>Задач с таким статусом пока нет.</p>
+    {% else %}
+        <p>У вас пока нет задач.</p>
+    {% endif %}
+{% endfor %}
+<div class="pagination">
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}{% if selected_status %}&amp;status={{ selected_status }}{% endif %}">Назад</a>
+    {% endif %}
+    <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}{% if selected_status %}&amp;status={{ selected_status }}{% endif %}">Вперёд</a>
+    {% endif %}
+</div>
+{% endblock %}

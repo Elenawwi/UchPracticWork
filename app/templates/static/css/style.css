@@ -1,0 +1,68 @@
+body {
+    margin: 0;
+    background: #f2f4f7;
+    color: #222;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 25px;
+    background: white;
+    border-bottom: 1px solid #ccc;
+}
+header form { margin: 0; }
+main {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+h1 { font-size: 26px; }
+h2 { font-size: 20px; }
+h1, h2, p { overflow-wrap: anywhere; }
+a { color: #225bb5; }
+button, .button {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 4px;
+    background: #225bb5;
+    color: white;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+button:hover, .button:hover { background: #19468d; }
+.danger { background: #b52e2e; }
+label { display: block; margin-bottom: 5px; }
+input, textarea, select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #aaa;
+    border-radius: 3px;
+    font: inherit;
+}
+textarea { resize: vertical; }
+form a { margin-left: 10px; }
+.filter { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.filter label { margin: 0; }
+.filter select { width: 160px; }
+.task { padding: 15px 0; border-top: 1px solid #ddd; }
+.task h2 { margin: 0 0 8px; }
+.task p { margin: 5px 0; }
+.task a { margin-right: 15px; }
+.pagination, .actions { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 20px; }
+.login { max-width: 360px; margin: 0 auto; }
+.errorlist { color: #b52e2e; }
+@media (max-width: 600px) {
+    main { margin: 15px; padding: 15px; }
+    header { padding: 15px; gap: 15px; }
+}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Форма задачи — Менеджер задач{% endblock %}
+{% block content %}
+<p><a href="{% url 'tasks:list' %}">К списку задач</a></p>
+<h1>{% if object %}Редактирование задачи{% else %}Новая задача{% endif %}</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <p>
+        <label for="id_title">Название</label>
+        {{ form.title }}
+        {{ form.title.errors }}
+    </p>
+    <p>
+        <label for="id_description">Описание</label>
+        {{ form.description }}
+        {{ form.description.errors }}
+    </p>
+    <p>
+        <label for="id_status">Статус</label>
+        {{ form.status }}
+        {{ form.status.errors }}
+    </p>
+    <button type="submit">{% if object %}Сохранить изменения{% else %}Создать задачу{% endif %}</button>
+    {% if object %}
+        <a href="{% url 'tasks:detail' object.pk %}">Отмена</a>
+    {% else %}
+        <a href="{% url 'tasks:list' %}">Отмена</a>
+    {% endif %}
+</form>
+{% endblock %}

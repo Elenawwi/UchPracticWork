@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Удаление задачи — Менеджер задач{% endblock %}
+{% block content %}
+<h1>Удалить задачу?</h1>
+<p>{{ task.title }}</p>
+<form method="post">
+    {% csrf_token %}
+    <button class="danger" type="submit">Подтвердить удаление</button>
+    <a href="{% url 'tasks:detail' task.pk %}">Отмена</a>
+</form>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}{{ task.title }} — Менеджер задач{% endblock %}
+{% block content %}
+<p><a href="{% url 'tasks:list' %}">К списку задач</a></p>
+<h1>{{ task.title }}</h1>
+<p>Статус: {{ task.get_status_display }}</p>
+<h2>Описание</h2>
+{% if task.description %}
+    <p>{{ task.description|linebreaksbr }}</p>
+{% else %}
+    <p>Описание не добавлено.</p>
+{% endif %}
+<p>Дата создания: {{ task.created_at|date:'d.m.Y H:i' }}</p>
+<p>Последнее изменение: {{ task.updated_at|date:'d.m.Y H:i' }}</p>
+<p class="actions">
+    <a class="button" href="{% url 'tasks:update' task.pk %}">Редактировать</a>
+    <a class="button danger" href="{% url 'tasks:delete' task.pk %}">Удалить</a>
+</p>
+{% endblock %}

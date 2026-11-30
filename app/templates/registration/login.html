@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Вход — Менеджер задач{% endblock %}
+{% block content %}
+<div class="login">
+    <h1>Вход в аккаунт</h1>
+    <form method="post">
+        {% csrf_token %}
+        {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+        {{ form.non_field_errors }}
+        <p>
+            <label for="id_username">Имя пользователя</label>
+            {{ form.username }}
+            {{ form.username.errors }}
+        </p>
+        <p>
+            <label for="id_password">Пароль</label>
+            {{ form.password }}
+            {{ form.password.errors }}
+        </p>
+        <button type="submit">Войти</button>
+    </form>
+    <p>Учётную запись создаёт администратор.</p>
+</div>
+{% endblock %}
